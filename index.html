@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Disney Princess | Flower Day</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #1a1a00;
+            --bg-light: #332b00;
+            --sunflower-yellow: #ffcc00;
+            --text-white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-white);
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-light) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        .bg-elements {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; pointer-events: none;
+        }
+
+        .sunflower-bg {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: floatUp 12s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        section {
+            display: none;
+            padding: 20px;
+            width: 100%;
+            max-width: 600px;
+            animation: fadeIn 0.6s ease-in-out;
+            box-sizing: border-box;
+        }
+
+        section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .content-box {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            border-radius: 30px;
+            border: 1px solid var(--sunflower-yellow);
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.1);
+            text-align: center;
+        }
+
+        .next-btn {
+            background: var(--sunflower-yellow);
+            color: #000;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 25px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .next-btn:disabled { background: #555; cursor: not-allowed; opacity: 0.5; }
+
+        /* Memory Game Styles */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .card {
+            height: 80px;
+            background: var(--sunflower-yellow);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+            position: relative;
+        }
+
+        .card.flipped { transform: rotateY(180deg); background: #fff; }
+        .card .front, .card .back {
+            position: absolute;
+            backface-visibility: hidden;
+        }
+        .card .back { transform: rotateY(180deg); }
+        .card .front { color: #000; font-weight: bold; }
+
+        .highlight { color: var(--sunflower-yellow); font-weight: 600; }
+        .text-left { text-align: left; line-height: 1.8; }
+        .signature { text-align: right; margin-top: 20px; border-top: 1px solid rgba(255,204,0,0.2); padding-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="bg-elements" id="bg-elements"></div>
+
+<section id="page1" class="active">
+    <div class="content-box">
+        <div style="font-size: 50px;">🌻</div>
+        <h1 style="color: var(--sunflower-yellow);">Happy Flower Day!</h1>
+        <p>To my brightest Sunflower & Disney Princess.</p>
+        <p>Mimz, ap mere liye wo sukoon hain jo har kisi ko naseeb nahi hota. Chalein, apke liye ek chota sa surprise journey shuru karte hain.</p>
+        <button class="next-btn" onclick="showPage('page2')">Let's Go ✨</button>
+    </div>
+</section>
+
+<section id="page2">
+    <div class="content-box">
+        <h2 class="highlight">Why You Are Special</h2>
+        <div class="text-left">
+            <p>🌻 <span class="highlight">Unmatched Magic:</span> Apki smile mere liye duniya ki sab se bari blessing hai.</p>
+            <p>🌻 <span class="highlight">Mera Tara:</span> Jab andhera hota hai, ap wo bright star ban kar chamakti hain jo muje rasta dikhata hai.</p>
+            <p>🌻 <span class="highlight">Forever Enough:</span> Ap jesi hain, mere liye kafi hain. Ap mere liye hr chiz se upr ho.</p>
+        </div>
+        <button class="next-btn" onclick="showPage('page3')">Next: The Memory Game 🧩</button>
+    </div>
+</section>
+
+<section id="page3">
+    <div class="content-box">
+        <h2 class="highlight">Memory Match</h2>
+        <p>Sunflowers ke peeche chupe hue pairs ko match karein! Saare pairs milne par hi rasta khulega.</p>
+        <div class="memory-grid" id="grid"></div>
+        <button class="next-btn" id="game-next" disabled onclick="showPage('page4')">Read My Heart 💌</button>
+    </div>
+</section>
+
+<section id="page4">
+    <div class="content-box text-left">
+        <h2 style="text-align: center; color: var(--sunflower-yellow);">My Heartfelt Note</h2>
+        <p>Dearest Mimz,</p>
+        <p>Aj Flower Day par main sirf wish nahi karna chahta, balki kuch dil se kehna chahta hoon. Main janta hoon mujh se kuch galtiyan hui hain jin se shayad apko dukh puhncha ho. I am really <span class="highlight">Sorry</span> for that.</p>
+        <p>Main un galtiyon se seekh raha hoon aur har din koshish kar raha hoon ke waisa ban sakoon jaisa ap chahte ho. Me apko hmesha khush dekhna chahta ho. Apki khushi hi meri khushi hai or me apka hr din bhtr bnana chahta ho sari khushia dena chahta ho.</p>
+        <p>Ap meri zindagi ho, mera dil ho jo sirf apki smile se zinda hai. Main wada karta hoon ke life ke har mod par, har haal mein, main hamesha ap ke sath khara rahoonga. Ap mere liye hamesha kafi rahengi.</p>
+        
+        <div class="signature">
+            <p>Always Yours,</p>
+            <p class="highlight" style="font-size: 1.3rem;">Apki Pagli Zuni</p>
+        </div>
+        <center><button class="next-btn" onclick="showPage('page1')">Back to Start 🌻</button></center>
+    </div>
+</section>
+
+<script>
+    function showPage(pageId) {
+        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        if(pageId === 'page3') initGame();
+    }
+
+    // Floating BG
+    function createBG() {
+        const bg = document.getElementById('bg-elements');
+        const sun = document.createElement('div');
+        sun.className = 'sunflower-bg';
+        sun.innerHTML = '🌻';
+        sun.style.left = Math.random() * 100 + 'vw';
+        sun.style.animationDuration = (Math.random() * 5 + 7) + 's';
+        bg.appendChild(sun);
+        setTimeout(() => sun.remove(), 12000);
+    }
+    setInterval(createBG, 800);
+
+    // Memory Game Logic
+    const emojis = ['👑', '✨', '🌙', '🦋', '🎈', '💎', '🌸', '🧸'];
+    let cards = [...emojis, ...emojis];
+    let flippedCards = [];
+    let matchedPairs = 0;
+
+    function initGame() {
+        const grid = document.getElementById('grid');
+        grid.innerHTML = '';
+        cards = cards.sort(() => Math.random() - 0.5);
+        matchedPairs = 0;
+        document.getElementById('game-next').disabled = true;
+
+        cards.forEach((emoji, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.dataset.emoji = emoji;
+            card.innerHTML = `<div class="front">🌻</div><div class="back">${emoji}</div>`;
+            card.onclick = () => flipCard(card);
+            grid.appendChild(card);
+        });
+    }
+
+    function flipCard(card) {
+        if (flippedCards.length < 2 && !card.classList.contains('flipped')) {
+            card.classList.add('flipped');
+            flippedCards.push(card);
+
+            if (flippedCards.length === 2) {
+                setTimeout(checkMatch, 700);
+            }
+        }
+    }
+
+    function checkMatch() {
+        const [card1, card2] = flippedCards;
+        if (card1.dataset.emoji === card2.dataset.emoji) {
+            matchedPairs++;
+            if (matchedPairs === emojis.length) {
+                document.getElementById('game-next').disabled = false;
+                alert("All pairs matched! You found all the blessings ✨");
+            }
+        } else {
+            card1.classList.remove('flipped');
+            card2.classList.remove('flipped');
+        }
+        flippedCards = [];
+    }
+</script>
+
+</body>
+</html>
